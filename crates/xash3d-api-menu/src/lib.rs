@@ -6,7 +6,11 @@
 #![allow(clippy::type_complexity)]
 #![cfg_attr(all(doc, docsrs), feature(doc_cfg))]
 
-use xash3d_api::common::*;
-use xash3d_api::net::*;
+pub use xash3d_api::common;
+pub use xash3d_api::keys;
+pub use xash3d_api::net;
+
+use crate::common::*;
+use crate::net::*;
 
 include!("generated/menu.rs");

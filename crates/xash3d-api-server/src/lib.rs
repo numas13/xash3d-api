@@ -6,7 +6,10 @@
 #![allow(clippy::type_complexity)]
 #![cfg_attr(all(doc, docsrs), feature(doc_cfg))]
 
-use xash3d_api::common::*;
-use xash3d_api::player_move::*;
+pub use xash3d_api::common;
+pub use xash3d_api::player_move;
+
+use crate::common::*;
+use crate::player_move::*;
 
 include!("generated/server.rs");

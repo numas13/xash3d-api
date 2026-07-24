@@ -6,38 +6,45 @@
 #![allow(clippy::type_complexity)]
 #![cfg_attr(all(doc, docsrs), feature(doc_cfg))]
 
+pub use xash3d_api::common;
+pub use xash3d_api::keys;
+pub use xash3d_api::net;
+pub use xash3d_api::player_move;
+pub use xash3d_api::render;
+pub use xash3d_api::studio;
+pub use xash3d_api::tri;
+
 pub mod event {
-    use xash3d_api::common::*;
-    use xash3d_api::player_move::*;
+    use crate::common::*;
+    use crate::player_move::*;
 
     include!("generated/event_api.rs");
 }
 
 pub mod efx {
-    use xash3d_api::common::*;
+    use crate::common::*;
 
     include!("generated/efx_api.rs");
 }
 
 #[allow(clippy::missing_safety_doc)]
 pub mod sound {
-    use xash3d_api::common::*;
+    use crate::common::*;
 
     include!("generated/sound_api.rs");
 }
 
 use core::{ffi::c_int, mem};
 
-use xash3d_api::common::*;
-use xash3d_api::net::*;
-use xash3d_api::player_move::*;
-use xash3d_api::render::*;
-use xash3d_api::studio::*;
-use xash3d_api::tri::*;
-
+use crate::common::*;
 use crate::efx::*;
 use crate::event::*;
+use crate::net::*;
+use crate::player_move::*;
+use crate::render::*;
 use crate::sound::*;
+use crate::studio::*;
+use crate::tri::*;
 
 include!("generated/client.rs");
 

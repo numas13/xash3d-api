@@ -17,6 +17,9 @@ pub mod fs {
 
     pub use libc::off_t;
 
+    // TODO:
+    pub type va_list = core::ffi::c_void;
+
     include!("generated/fs_api.rs");
 }
 

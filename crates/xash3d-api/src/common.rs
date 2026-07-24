@@ -14,7 +14,6 @@ pub use self::vec::{vec2_t, vec3_t, vec4_t};
 pub use glam::{Vec2 as vec2_t, Vec3 as vec3_t, Vec4 as vec4_t};
 
 pub type uint = core::ffi::c_uint;
-pub type va_list = core::ffi::c_void;
 
 include!("generated/common.rs");
 

@@ -15,6 +15,8 @@ pub use xash3d_api::tri;
 pub mod fs {
     use crate::common::*;
 
+    pub use libc::off_t;
+
     include!("generated/fs_api.rs");
 }
 

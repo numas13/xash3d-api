@@ -10,6 +10,7 @@ pub const FILESYSTEM_INTERFACE_VERSION: &::core::ffi::CStr =
 #[allow(unsafe_code)]
 pub const GET_FS_API: &::core::ffi::CStr =
     unsafe { ::core::ffi::CStr::from_bytes_with_nul_unchecked(b"GetFSAPI\0") };
+pub type fs_offset_t = off_t;
 pub const FS_STATIC_PATH: _bindgen_ty_13 = 1;
 pub const FS_NOWRITE_PATH: _bindgen_ty_13 = 2;
 pub const FS_GAMEDIR_PATH: _bindgen_ty_13 = 4;

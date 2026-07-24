@@ -79,6 +79,7 @@ generate "wrapper-common.h" "crates/xash3d-api/src/generated/common.rs" \
     --allowlist-file "xash3d-fwgs/.*" \
     --blocklist-type "netadr_s" \
     --blocklist-type "mstudio.*" \
+    --blocklist-type "fs_offset_t" \
     --blocklist-type "fs_size_t" \
     --blocklist-var "ATTN_NONE"
 
@@ -172,7 +173,8 @@ generate "wrapper-menu.h" "crates/xash3d-api-menu/src/generated/menu.rs" \
 
 generate "wrapper-fs-api.h" "crates/xash3d-api-ref/src/generated/fs_api.rs" \
     --no-recursive-allowlist \
-    --allowlist-file "xash3d-fwgs/filesystem/filesystem.h"
+    --allowlist-file "xash3d-fwgs/filesystem/filesystem.h" \
+    --allowlist-type "fs_offset_t"
 
 generate "wrapper-render.h" "crates/xash3d-api-ref/src/generated/render.rs" \
     --no-recursive-allowlist \

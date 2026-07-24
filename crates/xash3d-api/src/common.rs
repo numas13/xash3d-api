@@ -7,7 +7,7 @@ mod vec;
 
 use core::ffi::{c_int, c_ushort};
 
-pub use libc::{off_t, FILE};
+pub use libc::FILE;
 
 #[cfg(not(feature = "glam"))]
 pub use self::vec::{vec2_t, vec3_t, vec4_t};

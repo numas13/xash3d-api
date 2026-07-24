@@ -58,6 +58,7 @@ dependencies = [
 name = "xash3d-api-ref"
 version = "0.1.0"
 dependencies = [
+ "libc",
  "xash3d-api",
 ]
 

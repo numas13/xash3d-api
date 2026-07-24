@@ -10,6 +10,9 @@ edition.workspace = true
 repository.workspace = true
 authors.workspace = true
 
+[dependencies]
+libc.workspace = true
+
 [dependencies.xash3d-api]
 workspace = true
 features = [

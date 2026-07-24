@@ -706,7 +706,6 @@ pub type word = u16;
 pub type dword = u32;
 pub type string = [::core::ffi::c_char; 256usize];
 pub type fs_offset_t = off_t;
-pub type fs_size_t = isize;
 pub type pfnCreateInterface_t = ::core::option::Option<
     unsafe extern "C" fn(
         arg1: *const ::core::ffi::c_char,

@@ -79,6 +79,7 @@ generate "wrapper-common.h" "crates/xash3d-api/src/generated/common.rs" \
     --allowlist-file "xash3d-fwgs/.*" \
     --blocklist-type "netadr_s" \
     --blocklist-type "mstudio.*" \
+    --blocklist-type "fs_size_t" \
     --blocklist-var "ATTN_NONE"
 
 generate "wrapper-keys.h" "crates/xash3d-api/src/generated/keys.rs" \

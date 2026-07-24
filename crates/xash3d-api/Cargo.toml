@@ -25,9 +25,8 @@ net-api = []
 tri-api = []
 
 [dependencies]
-libc = { version = "0.2", default-features = false }
-libm = { version = "0.2", optional = true }
-glam = { version = "0.33", default-features = false, optional = true }
+libm = { workspace = true, optional = true }
+glam = { workspace = true, optional = true }
 
 [package.metadata.docs.rs]
 all-features = true

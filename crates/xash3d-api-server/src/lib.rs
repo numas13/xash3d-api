@@ -12,4 +12,6 @@ pub use xash3d_api::player_move;
 use crate::common::*;
 use crate::player_move::*;
 
+pub use libc::FILE;
+
 include!("generated/server.rs");

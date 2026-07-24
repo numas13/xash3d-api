@@ -11,4 +11,5 @@ repository.workspace = true
 authors.workspace = true
 
 [dependencies]
+libc.workspace = true
 xash3d-api = { workspace = true, features = ["player-move"] }

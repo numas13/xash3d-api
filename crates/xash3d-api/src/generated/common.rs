@@ -594,9 +594,6 @@ pub const A2A_ACK: &::core::ffi::CStr =
 pub const A2A_INFO: &::core::ffi::CStr =
     unsafe { ::core::ffi::CStr::from_bytes_with_nul_unchecked(b"info\0") };
 #[allow(unsafe_code)]
-pub const A2A_NETINFO: &::core::ffi::CStr =
-    unsafe { ::core::ffi::CStr::from_bytes_with_nul_unchecked(b"netinfo\0") };
-#[allow(unsafe_code)]
 pub const A2A_GOLDSRC_PING: &::core::ffi::CStr =
     unsafe { ::core::ffi::CStr::from_bytes_with_nul_unchecked(b"i\0") };
 #[allow(unsafe_code)]

@@ -55,6 +55,7 @@ function generate() {
         --no-layout-tests \
         --use-array-pointers-in-arguments \
         --default-macro-constant-type signed \
+        --default-non-copy-union-style manually_drop \
         --blocklist-file "/usr/.*" \
         --blocklist-file "xash3d-fwgs/$library_suffix_path/include/build.h" \
         --blocklist-item "NUM_AMBIENTS" \

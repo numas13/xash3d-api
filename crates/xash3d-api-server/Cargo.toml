@@ -12,4 +12,4 @@ authors.workspace = true
 
 [dependencies]
 libc.workspace = true
-xash3d-api = { workspace = true, features = ["player-move"] }
+xash3d-api = { workspace = true, features = ["player-move", "studio-api"] }

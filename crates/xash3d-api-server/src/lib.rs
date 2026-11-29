@@ -8,6 +8,7 @@
 
 pub use xash3d_api::common;
 pub use xash3d_api::player_move;
+pub use xash3d_api::studio;
 
 use crate::common::*;
 use crate::player_move::*;

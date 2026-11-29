@@ -34,6 +34,7 @@ pub struct areanode_s {
 pub type areanode_t = areanode_s;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct server_physics_api_s {
     pub pfnLinkEdict:
         ::core::option::Option<unsafe extern "C" fn(ent: *mut edict_t, touch_triggers: qboolean)>,

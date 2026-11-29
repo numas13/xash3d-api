@@ -45,7 +45,6 @@ pub const gametype_e_GAME_MULTIPLAYER_ONLY: gametype_e = 2;
 pub type gametype_e = ::core::ffi::c_uint;
 pub use self::gametype_e as gametype_t;
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
 pub struct gameinfo2_s {
     pub gi_version: ::core::ffi::c_int,
     pub gamefolder: [::core::ffi::c_char; 64usize],
@@ -67,6 +66,7 @@ pub type gameinfo2_t = gameinfo2_s;
 pub type HIMAGE = ::core::ffi::c_int;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct ui_globalvars_s {
     pub time: f32,
     pub frametime: f32,
@@ -82,6 +82,7 @@ pub struct ui_globalvars_s {
 pub type ui_globalvars_t = ui_globalvars_s;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct ui_enginefuncs_s {
     pub pfnPIC_Load: ::core::option::Option<
         unsafe extern "C" fn(
@@ -464,6 +465,7 @@ pub struct UI_FUNCTIONS {
 }
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct ui_extendedfuncs_s {
     pub pfnEnableTextInput:
         ::core::option::Option<unsafe extern "C" fn(enable: ::core::ffi::c_int)>,

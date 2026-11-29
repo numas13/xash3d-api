@@ -143,6 +143,7 @@ pub struct movie_state_s {
 }
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct render_api_s {
     pub RenderGetParm: ::core::option::Option<
         unsafe extern "C" fn(parm: ::core::ffi::c_int, arg: ::core::ffi::c_int) -> isize,

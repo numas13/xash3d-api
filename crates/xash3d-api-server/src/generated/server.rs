@@ -15,6 +15,7 @@ pub const FTYPEDESC_FUNCTIONTABLE: i32 = 8;
 pub const NEW_DLL_FUNCTIONS_VERSION: i32 = 1;
 pub type edict_t = edict_s;
 #[repr(C)]
+#[non_exhaustive]
 pub struct globalvars_t {
     pub time: f32,
     pub frametime: f32,
@@ -243,6 +244,7 @@ pub struct delta_s {
 pub type delta_t = delta_s;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct enginefuncs_s {
     pub pfnPrecacheModel: ::core::option::Option<
         unsafe extern "C" fn(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int,

@@ -3,6 +3,7 @@
 pub const EVENT_API_VERSION: i32 = 1;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct event_api_s {
     pub version: ::core::ffi::c_int,
     pub EV_PlaySound: ::core::option::Option<

@@ -102,17 +102,20 @@ generate "wrapper-studio-api.h" "crates/xash3d-api/src/generated/studio_api.rs" 
     --no-recursive-allowlist \
     --allowlist-file "xash3d-fwgs/common/r_studioint.h" \
     --allowlist-file "xash3d-fwgs/common/studio_event.h" \
-    --allowlist-file "xash3d-fwgs/engine/studio.h"
+    --allowlist-file "xash3d-fwgs/engine/studio.h" \
+    --with-attribute-custom-struct "engine_studio_api_s=#[non_exhaustive]"
 
 generate "wrapper-tri-api.h" "crates/xash3d-api/src/generated/tri_api.rs" \
     --no-recursive-allowlist \
-    --allowlist-file "xash3d-fwgs/common/triangleapi.h"
+    --allowlist-file "xash3d-fwgs/common/triangleapi.h" \
+    --with-attribute-custom-struct "triangleapi_s=#[non_exhaustive]"
 
 generate "wrapper-render-api.h" "crates/xash3d-api/src/generated/render_api.rs" \
     --no-recursive-allowlist \
     --blocklist-type "dlight_s" \
     --allowlist-file "xash3d-fwgs/common/lightstyle.h" \
-    --allowlist-file "xash3d-fwgs/common/render_api.h"
+    --allowlist-file "xash3d-fwgs/common/render_api.h" \
+    --with-attribute-custom-struct "render_api_s=#[non_exhaustive]"
 
 ##############################################################################
 # xash3d-api-server
@@ -124,7 +127,9 @@ generate "wrapper-server.h" "crates/xash3d-api-server/src/generated/server.rs" \
     --allowlist-type "delta_s" \
     --allowlist-file "xash3d-fwgs/engine/progdefs.h" \
     --allowlist-file "xash3d-fwgs/engine/edict.h" \
-    --allowlist-file "xash3d-fwgs/engine/eiface.h"
+    --allowlist-file "xash3d-fwgs/engine/eiface.h" \
+    --with-attribute-custom-struct "globalvars_t=#[non_exhaustive]" \
+    --with-attribute-custom-struct "enginefuncs_s=#[non_exhaustive]"
 
 ##############################################################################
 # xash3d-api-phys
@@ -132,7 +137,8 @@ generate "wrapper-server.h" "crates/xash3d-api-server/src/generated/server.rs" \
 
 generate "wrapper-phys-api.h" "crates/xash3d-api-phys/src/generated/phys_api.rs" \
     --no-recursive-allowlist \
-    --allowlist-file "xash3d-fwgs/engine/physint.h"
+    --allowlist-file "xash3d-fwgs/engine/physint.h" \
+    --with-attribute-custom-struct "server_physics_api_s=#[non_exhaustive]"
 
 ##############################################################################
 # xash3d-api-client
@@ -140,23 +146,28 @@ generate "wrapper-phys-api.h" "crates/xash3d-api-phys/src/generated/phys_api.rs"
 
 generate "wrapper-efx-api.h" "crates/xash3d-api-client/src/generated/efx_api.rs" \
     --no-recursive-allowlist \
-    --allowlist-file "xash3d-fwgs/common/r_efx.h"
+    --allowlist-file "xash3d-fwgs/common/r_efx.h" \
+    --with-attribute-custom-struct "efx_api_s=#[non_exhaustive]"
 
 generate "wrapper-event-api.h" "crates/xash3d-api-client/src/generated/event_api.rs" \
     --no-recursive-allowlist \
-    --allowlist-file "xash3d-fwgs/common/event_api.h"
+    --allowlist-file "xash3d-fwgs/common/event_api.h" \
+    --with-attribute-custom-struct "event_api_s=#[non_exhaustive]"
 
 generate "wrapper-sound-api.h" "crates/xash3d-api-client/src/generated/sound_api.rs" \
     --no-recursive-allowlist \
     --allowlist-type "wavdata_[st]" \
-    --allowlist-file "xash3d-fwgs/common/sound_api.h"
+    --allowlist-file "xash3d-fwgs/common/sound_api.h" \
+    --with-attribute-custom-struct "snd_globals_s=#[non_exhaustive]" \
+    --with-attribute-custom-struct "sound_api_s=#[non_exhaustive]"
 
 generate "wrapper-client.h" "crates/xash3d-api-client/src/generated/client.rs" \
     --no-recursive-allowlist \
     --allowlist-file "xash3d-fwgs/common/ivoicetweak.h" \
     --allowlist-file "xash3d-fwgs/common/demo_api.h" \
     --allowlist-file "xash3d-fwgs/engine/cdll_int.h" \
-    --allowlist-file "xash3d-fwgs/engine/cdll_exp.h"
+    --allowlist-file "xash3d-fwgs/engine/cdll_exp.h" \
+    --with-attribute-custom-struct "cl_enginefuncs_s=#[non_exhaustive]"
 
 ##############################################################################
 # xash3d-api-menu
@@ -165,7 +176,10 @@ generate "wrapper-client.h" "crates/xash3d-api-client/src/generated/client.rs" \
 generate "wrapper-menu.h" "crates/xash3d-api-menu/src/generated/menu.rs" \
     --no-recursive-allowlist \
     --allowlist-file "xash3d-fwgs/common/gameinfo.h" \
-    --allowlist-file "xash3d-fwgs/engine/menu_int.h"
+    --allowlist-file "xash3d-fwgs/engine/menu_int.h" \
+    --with-attribute-custom-struct "ui_globalvars_s=#[non_exhaustive]" \
+    --with-attribute-custom-struct "ui_enginefuncs_s=#[non_exhaustive]" \
+    --with-attribute-custom-struct "ui_extendedfuncs_s=#[non_exhaustive]"
 
 ##############################################################################
 # xash3d-api-ref
@@ -174,10 +188,14 @@ generate "wrapper-menu.h" "crates/xash3d-api-menu/src/generated/menu.rs" \
 generate "wrapper-fs-api.h" "crates/xash3d-api-ref/src/generated/fs_api.rs" \
     --no-recursive-allowlist \
     --allowlist-file "xash3d-fwgs/filesystem/filesystem.h" \
-    --allowlist-type "fs_offset_t"
+    --allowlist-type "fs_offset_t" \
+    --with-attribute-custom-struct "fs_globals_t=#[non_exhaustive]" \
+    --with-attribute-custom-struct "fs_api_t=#[non_exhaustive]"
 
 generate "wrapper-render.h" "crates/xash3d-api-ref/src/generated/render.rs" \
     --no-recursive-allowlist \
     --allowlist-type "convar_[st]" \
     --allowlist-file "xash3d-fwgs/common/com_image.h" \
-    --allowlist-file "xash3d-fwgs/engine/ref_api.h"
+    --allowlist-file "xash3d-fwgs/engine/ref_api.h" \
+    --with-attribute-custom-struct "ref_globals_s=#[non_exhaustive]" \
+    --with-attribute-custom-struct "ref_api_s=#[non_exhaustive]"

@@ -63,7 +63,6 @@ pub struct sfx_s {
 }
 pub type sfx_t = sfx_s;
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
 pub struct voxword_s {
     pub sfx: *mut sfx_t,
     pub volume: u16,
@@ -121,6 +120,7 @@ pub struct snd_format_s {
 }
 pub type snd_format_t = snd_format_s;
 #[repr(C)]
+#[non_exhaustive]
 pub struct snd_globals_s {
     pub backend_name: *const ::core::ffi::c_char,
     pub buffer: *mut byte,
@@ -155,6 +155,7 @@ pub struct voice_audio_info_s {
 pub type voice_audio_info_t = voice_audio_info_s;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct sound_api_s {
     pub CL_GetEntitySpatialization:
         ::core::option::Option<unsafe extern "C" fn(ch: *mut channel_t) -> qboolean>,

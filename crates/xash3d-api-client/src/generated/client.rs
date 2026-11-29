@@ -109,6 +109,7 @@ pub struct hud_player_info_s {
 pub type hud_player_info_t = hud_player_info_s;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct cl_enginefuncs_s {
     pub pfnSPR_Load: ::core::option::Option<
         unsafe extern "C" fn(szPicName: *const ::core::ffi::c_char) -> HSPRITE,

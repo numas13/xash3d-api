@@ -97,6 +97,7 @@ pub struct fs_dllinfo_t {
 }
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct fs_globals_t {
     pub GameInfo: *const gameinfo_t,
     pub games: [*mut gameinfo_t; 512usize],
@@ -110,6 +111,7 @@ pub struct file_s {
 pub type file_t = file_s;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct fs_api_t {
     pub InitStdio: ::core::option::Option<
         unsafe extern "C" fn(

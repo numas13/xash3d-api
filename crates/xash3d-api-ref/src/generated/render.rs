@@ -40,7 +40,6 @@ pub const REF_PARTICLE_TEXTURE: &::core::ffi::CStr =
 pub const GET_REF_API: &::core::ffi::CStr =
     unsafe { ::core::ffi::CStr::from_bytes_with_nul_unchecked(b"GetRefAPI\0") };
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
 pub struct convar_s {
     pub name: *mut ::core::ffi::c_char,
     pub string: *mut ::core::ffi::c_char,
@@ -168,6 +167,7 @@ pub struct sortedface_t {
     pub cull: ::core::ffi::c_int,
 }
 #[repr(C)]
+#[non_exhaustive]
 pub struct ref_globals_s {
     pub developer: qboolean,
     pub width: ::core::ffi::c_int,
@@ -315,6 +315,7 @@ pub const ref_parm_e_PARM_TEX_FILTERING: ref_parm_e = -65536;
 pub type ref_parm_e = ::core::ffi::c_int;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct ref_api_s {
     pub EngineGetParm: ::core::option::Option<
         unsafe extern "C" fn(parm: ::core::ffi::c_int, arg: ::core::ffi::c_int) -> isize,

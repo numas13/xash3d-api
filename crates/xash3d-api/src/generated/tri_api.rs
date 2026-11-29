@@ -14,6 +14,7 @@ pub const TRICULLSTYLE_TRI_NONE: TRICULLSTYLE = 1;
 pub type TRICULLSTYLE = ::core::ffi::c_uint;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+#[non_exhaustive]
 pub struct triangleapi_s {
     pub version: ::core::ffi::c_int,
     pub RenderMode: ::core::option::Option<unsafe extern "C" fn(mode: ::core::ffi::c_int)>,

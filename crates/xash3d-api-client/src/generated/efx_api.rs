@@ -51,6 +51,7 @@ pub type TEMPENTITY = tempent_s;
 pub type efx_api_t = efx_api_s;
 #[repr(C)]
 #[derive(Copy, Clone)]
+#[non_exhaustive]
 pub struct efx_api_s {
     pub R_AllocParticle: ::core::option::Option<
         unsafe extern "C" fn(
